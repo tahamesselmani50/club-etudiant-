@@ -18,7 +18,7 @@ import Review from './models/Review.js';
 
 const app = express();
 const render = process.env.RENDER === 'true';
-const port = Number(process.env.PORT || 5000);
+const port = Number(process.env.PORT || 5055);
 const origins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173').split(',').map((origin) => origin.trim());
 if (render) app.set('trust proxy', 1);
 

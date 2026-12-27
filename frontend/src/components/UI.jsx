@@ -1,3 +1,4 @@
+import { cloneElement, useId } from 'react';
 import { ArrowUpRight, CalendarDays, Code2, GraduationCap, MapPin, Mic2, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -30,7 +31,8 @@ export function Empty({ children }) {
 }
 
 export function Field({ label, children }) {
-  return <label className="field"><span>{label}</span>{children}</label>;
+  const id = useId();
+  return <div className="field"><label htmlFor={id}>{label}</label>{cloneElement(children, { id })}</div>;
 }
 
 export function EventCard({ event }) {

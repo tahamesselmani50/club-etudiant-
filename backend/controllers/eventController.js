@@ -57,7 +57,7 @@ export async function updateEvent(req, res) {
   const fields = eventFields(req.body ?? {});
   const event = await Event.findOneAndUpdate(
     { _id: id, ...visible, $expr: { $lte: [{ $size: '$participants' }, fields.capacity] } },
-    fields, { new: true, runValidators: true },
+    fields, { returnDocument: 'after', runValidators: true },
   );
   if (!event) {
     await findEvent(id);
@@ -82,7 +82,7 @@ export async function joinEvent(req, res) {
   const event = await Event.findOneAndUpdate({
     _id: id, ...visible, startsAt: { $gt: new Date() }, participants: { $ne: member },
     $expr: { $lt: [{ $size: '$participants' }, '$capacity'] },
-  }, { $addToSet: { participants: member } }, { new: true });
+  }, { $addToSet: { participants: member } }, { returnDocument: 'after' });
 
   if (event) return res.status(201).json(eventData(event));
 
@@ -96,7 +96,7 @@ export async function leaveEvent(req, res) {
   const id = objectId(req.params.id);
   const event = await Event.findOneAndUpdate(
     { _id: id, ...visible, startsAt: { $gt: new Date() } },
-    { $pull: { participants: req.member._id } }, { new: true },
+    { $pull: { participants: req.member._id } }, { returnDocument: 'after' },
   );
   if (!event) {
     await findEvent(id);

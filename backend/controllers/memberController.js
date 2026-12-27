@@ -18,7 +18,7 @@ export async function updateMember(req, res) {
   if (typeof active !== 'boolean') throw httpError(400, 'Indiquez le statut du compte.');
   const member = await Member.findOneAndUpdate(
     { _id: id, role: 'member' }, { name: text(name, 'Le nom', 2, 80), active },
-    { new: true, runValidators: true },
+    { returnDocument: 'after', runValidators: true },
   );
   if (!member) throw httpError(404, 'Compte membre introuvable.');
   res.json(memberData(member));

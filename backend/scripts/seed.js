@@ -22,7 +22,7 @@ try {
     startsAt.setUTCHours(16, 0, 0, 0);
     const event = await Event.findOneAndUpdate(
       { title }, { $setOnInsert: { title, category, startsAt, location, capacity, description } },
-      { upsert: true, new: true, runValidators: true },
+      { upsert: true, returnDocument: 'after', runValidators: true },
     );
     if (category === 'Hackathon' && !event.archived) {
       await Workshop.updateOne({ event: event._id, title: 'Du problème au pitch' }, {

@@ -24,7 +24,7 @@ export async function updateCard(req, res) {
   const { status } = req.body || {};
   if (!['active', 'suspended'].includes(status)) throw httpError(400, 'Statut de carte invalide.');
   const card = await MembershipCard.findByIdAndUpdate(
-    objectId(req.params.id), { status }, { new: true, runValidators: true },
+    objectId(req.params.id), { status }, { returnDocument: 'after', runValidators: true },
   );
   if (!card) throw httpError(404, 'Carte introuvable.');
   res.json(card);

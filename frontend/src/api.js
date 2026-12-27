@@ -3,8 +3,8 @@ import { store } from './store/store';
 import { clearSession } from './store/authSlice';
 
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
-  timeout: 65000,
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5055/api',
+  timeout: 65055,
 });
 
 api.interceptors.request.use((config) => {

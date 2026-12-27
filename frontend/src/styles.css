@@ -146,7 +146,7 @@ input, textarea, .field select { width: 100%; }
 textarea { resize: vertical; }
 .form { display: grid; gap: 13px; max-width: 660px; margin: 10px 0 14px; }
 .field { display: grid; gap: 5px; min-width: 0; }
-.field > span { font-size: 13px; font-weight: 700; }
+.field > label { font-size: 13px; font-weight: 700; }
 .feedback { margin: 10px 0; border-radius: 8px; background: var(--background); padding: 9px 11px; color: var(--muted); font-size: 14px; }
 .feedback.error { background: var(--rose); color: var(--rose-ink); }
 .feedback.success { background: var(--green); color: var(--green-ink); }

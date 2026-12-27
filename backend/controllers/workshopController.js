@@ -24,7 +24,7 @@ export async function updateWorkshop(req, res) {
   const event = await findEvent(req.params.id);
   const workshop = await Workshop.findOneAndUpdate(
     { _id: objectId(req.params.itemId), event: event._id }, fields(req.body ?? {}),
-    { new: true, runValidators: true },
+    { returnDocument: 'after', runValidators: true },
   );
   if (!workshop) throw httpError(404, 'Atelier introuvable.');
   res.json(workshop);
