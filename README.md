@@ -57,7 +57,7 @@ Get-CimInstance Win32_Process -Filter "ProcessId=$orbiteProcess" | Select-Object
 4. Dans **Administration → Cartes**, crée une carte pour le compte membre. Connecte-toi avec ce membre et ouvre **Ma carte**.
 5. Pour démontrer les avis, réserve d’abord une place à un événement d’essai futur avec le compte membre. Avec l’admin, règle ensuite l’heure de l’événement dans le passé. Avec le membre, publie, modifie puis retire un avis.
 6. Avec un membre, essayer d’ouvrir `/admin` redirige vers l’accueil. Le serveur vérifie aussi le rôle et répond **403** si ce membre tente une écriture réservée à l’admin via Postman.
-7. **Assistant atelier** reprend l’exercice Gemini de la séance 9. Pour l’activer, ajoute `GEMINI_API_KEY` dans l’environnement du backend. Il reçoit un sujet, propose un atelier en français, puis renvoie un titre, un résumé et trois étapes. Le modèle peut être configuré avec `GEMINI_MODEL`.
+7. **Assistant atelier** reprend l’exercice Gemini de la séance 9. Pour l’activer, ajoute `GROQ_API_KEY` dans `backend/.env` pour utiliser Groq (GPT-OSS 20B), ou `GEMINI_API_KEY` pour utiliser Gemini. Groq est prioritaire si les deux clés sont renseignées. Redémarre ensuite l’API. Il reçoit un sujet, propose un atelier en français, puis renvoie un titre, un résumé et trois étapes. Le modèle peut être configuré avec `GEMINI_MODEL`.
 
 ## 3. Passage à MongoDB Atlas dans Edge
 
@@ -95,7 +95,7 @@ Le dossier Bureau contient l’historique Git. Les fichiers `.env` et `.local` s
 2. Commande de build `npm ci`. Commande de démarrage `npm start`. Health Check Path `/api/health`.
 3. Ajoute `MONGODB_URI` avec l’URI Atlas et `JWT_SECRET` avec une nouvelle valeur aléatoire d’au moins 32 caractères. Configure `CLIENT_ORIGIN` avec le domaine HTTPS de Vercel dès qu’il est disponible, sans slash final.
 4. Consulte **Connect → Outbound** dans Render. Ajoute ses plages CIDR dans Atlas, puis relance le déploiement et ouvre `https://ton-api.onrender.com/api/health`.
-5. Pour activer Gemini en ligne, ajoute sa clé dans Render et, si nécessaire, la variable `GEMINI_MODEL`.
+5. Pour activer l’assistant en ligne, ajoute `GROQ_API_KEY` ou `GEMINI_API_KEY` dans Render. Pour Gemini, configure si nécessaire `GEMINI_MODEL`.
 
 Documentation officielle [créer un service](https://render.com/docs/your-first-deploy), [ajouter les variables](https://render.com/docs/configure-environment-variables) et [trouver les IP sortantes](https://render.com/docs/outbound-ip-addresses).
 

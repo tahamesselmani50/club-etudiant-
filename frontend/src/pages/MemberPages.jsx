@@ -64,7 +64,7 @@ export function Assistant() {
   }
 
   return <>
-    <Heading title="Assistant atelier" description="Propose un sujet pour obtenir une idée d’atelier du club avec Gemini." />
+    <Heading title="Assistant atelier" description="Propose un sujet pour obtenir une idée d’atelier du club." />
     <section className="panel">
       <form className="form" onSubmit={suggest}>
         <Field label="Sujet de l’atelier"><input value={topic} onChange={(event) => setTopic(event.target.value)} required minLength={3} maxLength={160} placeholder="Ex. Premiers pas avec React" /></Field>
